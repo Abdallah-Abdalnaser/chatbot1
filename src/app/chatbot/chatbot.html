@@ -1,0 +1,99 @@
+<div class="chat-container">
+
+
+<header class="chat-header">
+
+  <div class="brand">
+    <div class="logo">✦</div>
+    <div>
+      <h3>AI Assistant</h3>
+      <span>Powered by Ollama</span>
+    </div>
+  </div>
+
+  <div class="model-selector">
+
+    <label>Model</label>
+
+    <select
+      [(ngModel)]="selectedModel"
+      [disabled]="isLoadingModels || availableModels.length === 0">
+
+      <option value="" disabled>
+        {{ isLoadingModels ? 'Loading models...' : 'Select a model' }}
+      </option>
+
+      <option
+        *ngFor="let model of availableModels"
+        [value]="model.name">
+
+        {{ model.name }}
+
+      </option>
+
+    </select>
+
+    <button
+      type="button"
+      class="refresh-btn"
+      (click)="loadModels()"
+      [disabled]="isLoadingModels">
+      ↻
+    </button>
+
+  </div>
+
+</header>
+
+
+
+
+
+  <div class="chat-messages" #chatMessages>
+    <div class="welcome" *ngIf="messages.length === 0">
+      <div class="welcome-icon">✦</div>
+      <h2>How can I help you?</h2>
+      <p>Ask me anything and let's get started.</p>
+    </div>
+
+    <div
+      *ngFor="let message of messages"
+      class="message"
+      [ngClass]="message.role"
+    >
+      <div class="message-avatar">
+        {{ message.role === "user" ? "A" : "✦" }}
+      </div>
+
+      <div class="message-bubble" >
+        <span dir="auto">{{ message.content }}</span>
+        <small class="time">{{ message.time }}</small>
+      </div>
+    </div>
+
+
+
+    <div class="message assistant" *ngIf="isLoading">
+      <div class="message-avatar">✦</div>
+      <div class="message-bubble typing">Thinking...</div>
+    </div>
+  </div>
+
+  <div class="chat-input-area">
+    <div class="input-box">
+      <textarea
+        [(ngModel)]="prompt"
+        placeholder="Send a message..."
+        rows="1"
+        (keydown.enter)="onEnter($event)"
+      >
+      </textarea>
+
+      <button
+  (click)="sendMessage()"
+  [disabled]="!prompt.trim() || isLoading || !selectedModel">
+  ↑
+</button>
+    </div>
+  </div>
+</div>
